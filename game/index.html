@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Ember Mage Card Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="arena">
+  <header id="topbar">
+    <div class="brand">▲ EMBERFALL</div>
+    <div id="round-label">Round 1</div>
+    <div class="top-buttons">
+      <button id="help-btn" type="button">How to play (H)</button>
+      <button id="sound-btn" type="button">Sound: on</button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+    </div>
+  </header>
+
+  <section id="opponent-zone" aria-label="Opponent">
+    <div class="mage-row">
+      <div class="portrait foe-portrait">◆</div>
+      <div class="mage-info">
+        <div class="mage-name">Vex, Ash Oracle <span id="ai-mode" class="mode-chip">Combo-hunter</span></div>
+        <div class="life-bar"><div id="foe-life-fill" class="life-fill foe"></div><span id="foe-life-text">20 / 20</span></div>
+      </div>
+      <div class="stat-chip">Shield <b id="foe-shield">0</b></div>
+      <div class="stat-chip">Deck <b id="foe-deck">25</b></div>
+      <div id="foe-intent" class="intent">Vex is saving Frost cards…</div>
+    </div>
+    <div id="foe-hand" class="hand foe-hand"></div>
+  </section>
+
+  <section id="table-zone" aria-label="Table">
+    <div id="played-row"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="log-line">Your turn. Play cards, then end your turn.</div>
+  </section>
+
+  <section id="player-zone" aria-label="Player">
+    <div class="mage-row">
+      <div class="portrait hero-portrait">▲</div>
+      <div class="mage-info">
+        <div class="mage-name">You, Ember Mage</div>
+        <div class="life-bar"><div id="hero-life-fill" class="life-fill hero"></div><span id="hero-life-text">20 / 20</span></div>
+      </div>
+      <div class="stat-chip">Shield <b id="hero-shield">0</b></div>
+      <div class="stat-chip">Deck <b id="hero-deck">25</b></div>
+      <div id="energy-pips" aria-label="Ember energy"></div>
+      <button id="guard-btn" type="button">Guard: 2 ember → 3 shield (G)</button>
+      <button id="end-btn" type="button">End turn (Space)</button>
+    </div>
+    <div id="hero-hand" class="hand hero-hand"></div>
+    <div id="hint-line">Click a card or press 1–7. Two cards of one suit in a turn surge +1 power each. Pair cards with a ◆ mark for combo bonuses.</div>
+  </section>
+
+  <div id="title-screen" class="overlay hidden">
+    <div class="panel title-panel">
+      <div class="title-suits"><span class="suit-flame">▲</span><span class="suit-frost">■</span><span class="suit-storm">⚡</span><span class="suit-verdant">●</span></div>
+      <h1>EMBERFALL</h1>
+      <p class="tagline">A duel of ember mages. Spend ember, surge suits, chain combos, burn Vex down from 20 life before she does the same to you.</p>
+      <div class="title-cards" id="title-cards"></div>
+      <button id="deal-btn" type="button" class="big-btn">Deal the cards</button>
+      <p class="keys">Mouse or keys 1–7 play a card · G guard · Space end turn · H help · R restart</p>
+    </div>
+  </div>
+
+  <div id="help-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>How to play</h2>
+      <ul>
+        <li>Both mages start at <b>20 life</b>. First to drop the other to 0 wins.</li>
+        <li>Each turn you refill to <b>5 ember</b> and draw 2 cards (hand max 7).</li>
+        <li>A card costs its top-left ember and deals its bottom-right <b>power</b> at once, plus its effect: Burn, Draw, Heal, Guard or Stun.</li>
+        <li><b>Suit surge:</b> the 2nd and 3rd card of one suit in a turn each gain +1 power.</li>
+        <li><b>Combos:</b> Cinder+Torch +2 burn · Frost Shard+Hail stun · Spark+Gale +2 power.</li>
+        <li>Shield absorbs damage first. Vex shows her intent, so counter her plan.</li>
+      </ul>
+      <button id="help-close" type="button" class="big-btn">Back to the duel</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel end-panel">
+      <div id="end-emblem">▲</div>
+      <h1 id="end-title">You Win</h1>
+      <p id="end-text">Vex's embers scatter into the night.</p>
+      <div id="end-stats"></div>
+      <button id="rematch-btn" type="button" class="big-btn">Rematch</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
